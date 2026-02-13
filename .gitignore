@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+.env
+.venv
+*.egg-info/
+dist/
+build/
+
+# Flask / Web
+instance/
+.webassets-cache
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite3
+
+# Models (if you don't want to track large model files)
+models/*.joblib
+!models/README.md   # (optional) keep a README in models folder
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.pid
+
+# Virtual Environment
+SDPenv/

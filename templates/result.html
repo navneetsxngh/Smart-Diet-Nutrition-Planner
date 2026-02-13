@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Your Personalised Diet Plan</h1>
+        <div class="result-card">
+            <p><strong>User ID:</strong> {{ user_id }} (save this for weight logging)</p>
+            <p><strong>Recommended Diet:</strong> {{ diet }}</p>
+            <p><strong>Daily Calories:</strong> {{ calories }} kcal</p>
+            <p><strong>Health Risk Probability:</strong> {{ risk_prob*100 }}%</p>
+            {% if high_risk %}
+                <p class="warning">⚠️ High risk detected – we adjusted your recommendation toward safer options.</p>
+            {% endif %}
+        </div>
+
+        <h2>Diet Probabilities (after risk adjustment)</h2>
+        <ul>
+        {% for diet, prob in diet_probs.items() %}
+            <li>{{ diet }}: {{ (prob*100)|round(1) }}%</li>
+        {% endfor %}
+        </ul>
+
+        <p><a href="/">← New recommendation</a> | <a href="/feedback">Log your weight →</a></p>
+    </div>
+</body>
+</html>
