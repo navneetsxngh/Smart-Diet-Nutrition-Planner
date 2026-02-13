@@ -29,45 +29,47 @@ All data is stored in a MySQL database, and a feedback loop allows users to log 
 ---
 
 ## 📁 Project Structure
+
+```
 smart-diet-planner/
 │
 ├── app.py                     # Main Flask application
-├── config.py                  # Configuration (database credentials)
+├── config.py                  # Configuration (DB credentials, settings)
 ├── database.py                # MySQL connection & CRUD operations
-├── train_models.py            # Train all models using synthetic data
-├── verify_database.py         # Check if database exists and tables are ready
-├── setup_database.py          # Create database and tables automatically
-├── requirements.txt           # Project dependencies
+├── verify_database.py         # Checks database & tables
+├── setup_database.py          # Auto-create database & tables
+├── train_models.py            # Train ML models
+├── requirements.txt           # Python dependencies
+├── schema.sql                 # MySQL schema
 │
-├── models/                    # ML model classes and saved models
-│   ├── diet_classifier.py     # Diet type classification model
-│   ├── calorie_predictor.py   # Calorie prediction model
-│   ├── risk_estimator.py      # Health risk estimation model
-│   ├── model_utils.py         # Model helper functions
-│   ├── diet_classifier.joblib # Trained diet classifier
-│   ├── calorie_predictor.joblib # Trained calorie predictor
-│   ├── risk_estimator.joblib  # Trained risk estimator
-│   ├── num_scaler.joblib      # Numerical feature scaler
-│   └── risk_scaler.joblib     # Risk model scaler
+├── models/                    # ML model code & saved artifacts
+│   ├── diet_classifier.py
+│   ├── calorie_predictor.py
+│   ├── risk_estimator.py
+│   ├── model_utils.py
+│   ├── diet_classifier.joblib
+│   ├── calorie_predictor.joblib
+│   ├── risk_estimator.joblib
+│   ├── num_scaler.joblib
+│   └── risk_scaler.joblib
 │
-├── data/                      # Synthetic dataset generation
-│   └── generate_synthetic_data.py
+├── data/
+│   └── generate_synthetic_data.py   # Synthetic dataset generation
 │
 ├── utils/
-│   └── preprocessing.py       # Encoding & scaling helpers
+│   └── preprocessing.py             # Encoding & scaling helpers
 │
-├── templates/                 # HTML templates (Flask)
-│   ├── index.html             # User input form
-│   ├── result.html            # Prediction results page
-│   └── feedback.html          # User feedback page
+├── templates/                       # Flask HTML templates
+│   ├── index.html
+│   ├── result.html
+│   └── feedback.html
 │
-├── static/                    # Static assets
-│   └── style.css              # CSS styles
-│
-└── schema.sql                 # MySQL table creation script
+└── static/
+    └── style.css                    # CSS styling
+```
 
 
----
+
 
 ## 📋 Prerequisites
 
